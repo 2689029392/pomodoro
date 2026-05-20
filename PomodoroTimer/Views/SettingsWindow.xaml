@@ -1,0 +1,201 @@
+<Window x:Class="PomodoroTimer.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        Width="380" Height="420"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI"
+        ShowInTaskbar="False">
+
+    <Border CornerRadius="16" Background="{StaticResource SurfaceBrush}"
+            BorderThickness="1" BorderBrush="{StaticResource BgCardBrush}">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="设置"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"/>
+                <Button Content="✕"
+                        Width="28" Height="28"
+                        HorizontalAlignment="Right"
+                        Background="Transparent"
+                        Foreground="{StaticResource TextSecondaryBrush}"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="14"
+                        Click="CloseBtn_Click"/>
+            </Grid>
+
+            <!-- Focus Duration -->
+            <Grid Grid.Row="1" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="专注时长"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14"
+                           VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="−" Width="28" Height="28"
+                            Background="{StaticResource BgCardBrush}"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            FontSize="16"
+                            Click="DecreaseFocus_Click"/>
+                    <TextBlock Text="{Binding FocusDuration, StringFormat='{}{0} 分钟'}"
+                               Width="60"
+                               TextAlignment="Center"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="14"
+                               VerticalAlignment="Center"/>
+                    <Button Content="+" Width="28" Height="28"
+                            Background="{StaticResource BgCardBrush}"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            FontSize="16"
+                            Click="IncreaseFocus_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Short Break Duration -->
+            <Grid Grid.Row="2" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="短休息"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14"
+                           VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="−" Width="28" Height="28"
+                            Background="{StaticResource BgCardBrush}"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            FontSize="16"
+                            Click="DecreaseShortBreak_Click"/>
+                    <TextBlock Text="{Binding ShortBreakDuration, StringFormat='{}{0} 分钟'}"
+                               Width="60"
+                               TextAlignment="Center"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="14"
+                               VerticalAlignment="Center"/>
+                    <Button Content="+" Width="28" Height="28"
+                            Background="{StaticResource BgCardBrush}"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            FontSize="16"
+                            Click="IncreaseShortBreak_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Long Break Duration -->
+            <Grid Grid.Row="3" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="长休息"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14"
+                           VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="−" Width="28" Height="28"
+                            Background="{StaticResource BgCardBrush}"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            FontSize="16"
+                            Click="DecreaseLongBreak_Click"/>
+                    <TextBlock Text="{Binding LongBreakDuration, StringFormat='{}{0} 分钟'}"
+                               Width="60"
+                               TextAlignment="Center"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="14"
+                               VerticalAlignment="Center"/>
+                    <Button Content="+" Width="28" Height="28"
+                            Background="{StaticResource BgCardBrush}"
+                            Foreground="{StaticResource TextPrimaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            FontSize="16"
+                            Click="IncreaseLongBreak_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Auto-start toggle -->
+            <Grid Grid.Row="4" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="自动开始休息"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14"
+                           VerticalAlignment="Center"/>
+                <CheckBox Grid.Column="1"
+                          IsChecked="{Binding AutoStartBreaks}"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          VerticalAlignment="Center"/>
+            </Grid>
+
+            <Grid Grid.Row="5" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="自动开始专注"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           FontSize="14"
+                           VerticalAlignment="Center"/>
+                <CheckBox Grid.Column="1"
+                          IsChecked="{Binding AutoStartFocus}"
+                          Foreground="{StaticResource TextPrimaryBrush}"
+                          VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消"
+                        Width="80" Height="32"
+                        Background="{StaticResource BgCardBrush}"
+                        Foreground="{StaticResource TextPrimaryBrush}"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="13"
+                        Margin="0,0,8,0"
+                        Click="CancelBtn_Click"/>
+                <Button Content="保存"
+                        Width="80" Height="32"
+                        Background="{StaticResource FocusBrush}"
+                        Foreground="{StaticResource SurfaceBrush}"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Click="SaveBtn_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
